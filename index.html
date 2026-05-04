@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSC255 Tic-Tac-Toe Final</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script defer src="./src/main.js"></script>
+  </head>
+  <body>
+    <main class="game-page">
+      <section class="game-shell">
+        <div class="title-area">
+          <img class="game-badge" src="./assets/tic-tac-toe-badge.svg" alt="" />
+          <h1>Tic-Tac-Toe</h1>
+          <p class="subtitle">Play against the computer or pass the board to a friend.</p>
+        </div>
+
+        <section class="game-options" aria-label="Game options">
+          <div class="option-group">
+            <p class="option-title">Game Mode</p>
+            <div class="choice-row">
+              <label class="choice-pill">
+                <input type="radio" name="gameMode" value="computer" checked />
+                <span>Computer</span>
+              </label>
+              <label class="choice-pill">
+                <input type="radio" name="gameMode" value="friend" />
+                <span>Friend</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <p class="option-title">Choose Your Mark For Computer Mode</p>
+            <div class="choice-row">
+              <label class="choice-pill">
+                <input type="radio" name="playerMark" value="X" checked />
+                <span>Play X</span>
+              </label>
+              <label class="choice-pill">
+                <input type="radio" name="playerMark" value="O" />
+                <span>Play O</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <p class="option-title">Computer Difficulty</p>
+            <div class="choice-row difficulty-row">
+              <label class="choice-pill">
+                <input type="radio" name="difficulty" value="easy" checked />
+                <span>Easy</span>
+              </label>
+              <label class="choice-pill">
+                <input type="radio" name="difficulty" value="hard" />
+                <span>Hard</span>
+              </label>
+              <label class="choice-pill">
+                <input type="radio" name="difficulty" value="impossible" />
+                <span>Impossible</span>
+              </label>
+              <label class="choice-pill devil-choice">
+                <input type="radio" name="difficulty" value="devil" />
+                <span>Devil 😈</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section class="audio-prize" aria-label="Five wins audio prize">
+          <div>
+            <p class="audio-title">5 Wins Audio Prize</p>
+            <p class="audio-text">Reach 5 player wins for music. If you lose, a different track plays.</p>
+          </div>
+          <button id="stopAudioButton" class="audio-button" type="button" disabled>Stop Audio</button>
+          <audio id="winAudio" src="./assets/five-wins-song.mp3" preload="auto" loop></audio>
+          <audio id="lossAudio" src="./assets/loss-song.mp3" preload="auto" loop></audio>
+        </section>
+
+        <section class="scoreboard" aria-label="Scoreboard">
+          <div class="score-card player-x">
+            <span class="score-label">X Score</span>
+            <strong id="xScore">0</strong>
+          </div>
+          <div class="score-card ties">
+            <span class="score-label">Ties</span>
+            <strong id="tieScore">0</strong>
+          </div>
+          <div class="score-card player-o">
+            <span class="score-label">O Score</span>
+            <strong id="oScore">0</strong>
+          </div>
+        </section>
+
+        <p id="message" class="message" aria-live="polite">Your turn. Choose a square.</p>
+
+        <section id="board" class="board" aria-label="Tic-tac-toe board">
+          <button class="cell" type="button" data-index="0" aria-label="Top left square"></button>
+          <button class="cell" type="button" data-index="1" aria-label="Top middle square"></button>
+          <button class="cell" type="button" data-index="2" aria-label="Top right square"></button>
+          <button class="cell" type="button" data-index="3" aria-label="Middle left square"></button>
+          <button class="cell" type="button" data-index="4" aria-label="Center square"></button>
+          <button class="cell" type="button" data-index="5" aria-label="Middle right square"></button>
+          <button class="cell" type="button" data-index="6" aria-label="Bottom left square"></button>
+          <button class="cell" type="button" data-index="7" aria-label="Bottom middle square"></button>
+          <button class="cell" type="button" data-index="8" aria-label="Bottom right square"></button>
+        </section>
+
+        <div class="controls">
+          <button id="resetRoundButton" class="secondary-button" type="button">Reset Round</button>
+          <button id="newGameButton" class="primary-button" type="button">New Game</button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
